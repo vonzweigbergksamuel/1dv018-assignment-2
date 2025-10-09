@@ -73,18 +73,23 @@ def main():
         max_chain = max(chain_lengths, default=0)
         occupied = sum(1 for length in chain_lengths if length)
         avg_chain = (sum(chain_lengths) / occupied) if occupied else 0
+        avg_conflict = total_conflicts / table_size
         print(
             f" seed {seed}: conflicts={total_conflicts}, max_chain={max_chain}, "
-            f"empty={table_size - occupied}, avg_chain={avg_chain:.2f}"
+            f"empty={table_size - occupied}, avg_chain={avg_chain:.2f}, "
+            f"avg_conflict={avg_conflict:.2f}"
         )
-        summaries.append((total_conflicts, max_chain, table_size - occupied))
+        summaries.append(
+            (total_conflicts, max_chain, table_size - occupied, avg_conflict)
+        )
     if summaries:
         mean_conflicts = sum(item[0] for item in summaries) / len(summaries)
         mean_max_chain = sum(item[1] for item in summaries) / len(summaries)
         mean_empty = sum(item[2] for item in summaries) / len(summaries)
+        mean_avg_conflict = sum(item[3] for item in summaries) / len(summaries)
         print(
             f" avg: conflicts={mean_conflicts:.2f}, max_chain={mean_max_chain:.2f}, "
-            f"empty={mean_empty:.2f}"
+            f"empty={mean_empty:.2f}, avg_conflict={mean_avg_conflict:.2f}"
         )
     print("===========================", "\n")
 

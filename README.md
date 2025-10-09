@@ -46,6 +46,20 @@ This assignment implements a small suite of classic data structures. The run log
 - **HashTable (strings)** - shows bucket conflict counts after inserting a small word set.
 - **Vehicle hash experiment** - inserts 40 generated vehicles into a 23-bucket table across several seeds; logs total collisions, maximum chain length, empty buckets, and average chain length for each run plus aggregated averages.
 
+### Array list pros & cons
+
+- **Pros** - constant-time indexing, compact storage without pointer overhead, ideal when the size stays stable or only grows occasionally.
+- **Cons** - resizing demands copying into a new array, inserting/removing in the middle requires shifting later elements, often keeps spare capacity in memory to amortize future growth.
+
+### Task 5 log breakdown
+
+- `seed` - random seed passed to the generator so runs are reproducible.
+- `conflicts` - sum of extra nodes beyond the first in each bucket; higher values mean more collisions overall.
+- `max_chain` - size of the deepest bucket; indicates worst-case lookup length.
+- `empty` - number of buckets that stayed unused; fewer empty buckets imply a more even spread.
+- `avg_chain` - mean chain length among buckets that received entries; reflects typical traversal depth.
+- `avg_conflict` - conflicts divided by total buckets; quick per-bucket collision average.
+
 ### Reproducing the logs
 
 - Run the program with `uv run main.py` (or `python main.py`).
