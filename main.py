@@ -1,6 +1,7 @@
 from tasks.task1 import LinkedList
 from tasks.task2 import Deque
 from tasks.task3 import BinarySearchTree
+from tasks.task4 import HashTable
 
 
 def main():
@@ -37,6 +38,14 @@ def main():
     print("BST size:", tree.size())
     print("BST height:", tree.height())
     print("BST in-order:", tree.in_order(tree.root).strip())
+
+    table = HashTable(size=5)
+    for word in ["apple", "banana", "apricot", "grape", "berry", "melon"]:
+        table.insert(word)
+    print("HashTable length:", len(table))
+    print("HashTable find apple:", table.find("apple"))
+    print("HashTable find kiwi:", table.find("kiwi"))
+    print("HashTable conflicts:", table.count_conflicts())
 
 
 if __name__ == "__main__":

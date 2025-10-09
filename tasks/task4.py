@@ -1,4 +1,4 @@
-from task1 import LinkedList
+from tasks.task1 import LinkedList
 
 
 class HashTable:
