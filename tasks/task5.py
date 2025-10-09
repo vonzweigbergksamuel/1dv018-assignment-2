@@ -1,28 +1,57 @@
 import random
+import string
 
 
 class Vehicle:
-    def __init__(self):
-        self.reg_number = ""
-        self._create_reg_number()
+    def __init__(self, reg_number=None, rng=None, **attributes):
+        self.reg_number = self._build_reg_number(reg_number, rng)
+        self.attributes = attributes
 
-    def _create_reg_number(self):
-        letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        digits = "0123456789"
-        first_letter_amount = 3
-        last_letter_amiunt = 1
-        digits_amount = 2
+    def _build_reg_number(self, reg_number, rng):
+        if reg_number:
+            return reg_number.upper()
+        generator = rng or random
+        letters = string.ascii_uppercase
+        digits = string.digits
+        parts = [
+            (letters, 3),
+            (digits, 2),
+            (letters, 1),
+        ]
+        plate = []
+        for pool, count in parts:
+            for _ in range(count):
+                plate.append(generator.choice(pool))
+        return "".join(plate)
 
-        for _ in range(first_letter_amount):
-            self.reg_number += random.choice(letters)
-        for _ in range(digits_amount):
-            self.reg_number += random.choice(digits)
-        for _ in range(last_letter_amiunt):
-            self.reg_number += random.choice(letters)
-
-    def __hash__(self):
+    def hash_code(self):
         prime1 = 17
         prime2 = 31
-
         hash_value = prime1 * prime2 + hash(self.reg_number)
         return hash_value
+
+    def __hash__(self):
+        return self.hash_code()
+
+    def __eq__(self, other):
+        if not isinstance(other, Vehicle):
+            return NotImplemented
+        return self.reg_number == other.reg_number
+
+    def __repr__(self):
+        return f"Vehicle({self.reg_number!r})"
+
+
+def generate_vehicles(count, seed=None):
+    rng = random.Random(seed)
+    brands = ["Volvo", "Saab", "Tesla", "BMW", "Audi"]
+    types = ["Sedan", "SUV", "Truck", "Van", "Coupe"]
+    vehicles = []
+    for _ in range(count):
+        vehicle = Vehicle(
+            rng=rng,
+            brand=rng.choice(brands),
+            category=rng.choice(types),
+        )
+        vehicles.append(vehicle)
+    return vehicles
