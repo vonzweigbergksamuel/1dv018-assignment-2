@@ -14,7 +14,6 @@ Samuel von Zweigbergk - sv222rr
 
 ## Using PIP
 
-- Install dependencies: `pip install matplotlib`
 - Run the program `python main.py`
 
 ## Optional (dev tools)
@@ -40,11 +39,11 @@ This assignment implements a small suite of classic data structures. The run log
 
 ### Results and conclusions
 
-- **LinkedList** - append/prepend produce the expected ordering; `pop` shrinks the list and updates the tail when removing the last element.
+- **LinkedList** - append/prepend produce the expected ordering, `pop` shrinks the list and updates the tail when removing the last element.
 - **Deque** - demonstrates front/back pushes and pops while keeping head/tail links consistent.
-- **BinarySearchTree** - add/remove operations maintain ordering; height and traversal outputs reflect the resulting tree.
+- **BinarySearchTree** - add/remove operations maintain ordering, height and traversal outputs reflect the resulting tree.
 - **HashTable (strings)** - shows bucket conflict counts after inserting a small word set.
-- **Vehicle hash experiment** - inserts 40 generated vehicles into a 23-bucket table across several seeds; logs total collisions, maximum chain length, empty buckets, and average chain length for each run plus aggregated averages.
+- **Vehicle hash experiment** - inserts 40 generated vehicles into a 23-bucket table across several seeds, logs total collisions, maximum chain length, empty buckets, and average chain length for each run plus aggregated averages.
 
 ### Array list pros & cons
 
@@ -54,11 +53,11 @@ This assignment implements a small suite of classic data structures. The run log
 ### Task 5 log breakdown
 
 - `seed` - random seed passed to the generator so runs are reproducible.
-- `conflicts` - sum of extra nodes beyond the first in each bucket; higher values mean more collisions overall.
-- `max_chain` - size of the deepest bucket; indicates worst-case lookup length.
-- `empty` - number of buckets that stayed unused; fewer empty buckets imply a more even spread.
-- `avg_chain` - mean chain length among buckets that received entries; reflects typical traversal depth.
-- `avg_conflict` - conflicts divided by total buckets; quick per-bucket collision average.
+- `conflicts` - sum of extra nodes beyond the first in each bucket, higher values mean more collisions overall.
+- `max_chain` - size of the deepest bucket, indicates worst-case lookup length.
+- `empty` - number of buckets that stayed unused, fewer empty buckets imply a more even spread.
+- `avg_chain` - mean chain length among buckets that received entries, reflects typical traversal depth.
+- `avg_conflict` - conflicts divided by total buckets, quick per-bucket collision average.
 
 ### Reproducing the logs
 
